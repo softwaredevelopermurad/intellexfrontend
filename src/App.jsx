@@ -6,6 +6,7 @@ import { reconnectSocket } from "./utils/socket";
 
 import Layout from "./components/layout/Layout";
 import HomePage from "./Home/HomePage";
+import DuelsPage from "./components/duels/DuelsPage";
 import MarathonPage from "./components/marathon/MarathonPage";
 import MarathonPlay from "./components/marathon/MarathonPlay";
 import RoomsPage from "./components/rooms/RoomsPage";
@@ -41,7 +42,7 @@ export default function App() {
         <Route path="/legal/doc/:slug" element={<LegalFullPage />} />
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
-          <Route path="duels" element={<RoomsPage />} />
+          <Route path="duels" element={<DuelsPage />} />
           <Route path="live" element={<RoomsPage />} />
           <Route path="rooms" element={<Navigate to="/live" replace />} />
           <Route path="rooms/:code" element={<LiveRoomPage />} />
