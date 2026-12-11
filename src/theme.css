@@ -1,0 +1,55 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@400;600;700&display=swap");
+@import "tailwindcss";
+
+/* İntellex rəngləri və şriftləri — bg-night, text-accent, border-line və s. */
+@theme {
+  --color-night: #0a1120;
+  --color-night-2: #0e1729;
+  --color-panel: #111b30;
+  --color-panel-2: #0c1426;
+  --color-line: #1e2a44;
+  --color-line-2: #2a3a5c;
+  --color-ink: #e8ecf4;
+  --color-soft: #c9d1e2;
+  --color-muted: #8b97b0;
+  --color-accent: #ff9f0a;
+  --color-accent-2: #ffc83d;
+  --color-gold-dark: #2e2618;
+  --color-gold-line: #6b5420;
+  --color-green: #19d3a2;
+  --color-green-dark: #0f3b36;
+  --color-green-line: #1a5b50;
+  --color-red: #ff5d6c;
+  --color-red-dark: #3a1820;
+
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-night font-sans text-[15px] leading-relaxed text-ink antialiased;
+    background-image: radial-gradient(1200px 600px at 50% -10%, #12203b 0%, var(--color-night) 60%);
+    background-attachment: fixed;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Üfüqi sürüşən menyuda scrollbar gizli */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
