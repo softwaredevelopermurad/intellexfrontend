@@ -1,21 +1,40 @@
 import { useEffect, useState } from "react";
 import { infoApi } from "../api/infoApi";
+import { DEFAULT_CATEGORIES } from "../utils/constants";
 
-// Kateqoriyalar bir dəfə yüklənir və yaddaşda saxlanır
+// Kateqoriyalar bir dəfə yüklənir və yaddaşda saxlanır.
+// Backend cavab verməsə və ya boş siyahı qaytarsa, DEFAULT_CATEGORIES göstərilir
 let cache = null;
 let pending = null;
 
 export const useCategories = () => {
-  const [categories, setCategories] = useState(cache || []);
-  const [loading, setLoading] = useState(!cache);
+  const [categories, setCategories] = useState(cache || DEFAULT_CATEGORIES);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (cache) return;
-    pending = pending || infoApi.categories().then((r) => (cache = r.categories));
+    if (cache) return undefined;
+    let alive = true;
+    setLoading(true);
+    pending =
+      pending ||
+      infoApi
+        .categories()
+        .then((r) => {
+          if (r.categories?.length) cache = r.categories;
+          return cache;
+        })
+        .finally(() => {
+          pending = null;
+        });
+
     pending
-      .then(setCategories)
-      .catch(() => setCategories([]))
-      .finally(() => setLoading(false));
+      .then((list) => alive && list && setCategories(list))
+      .catch(() => {})
+      .finally(() => alive && setLoading(false));
+
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const nameOf = (slug) => categories.find((c) => c.slug === slug)?.name || "Bütün Elmlər";

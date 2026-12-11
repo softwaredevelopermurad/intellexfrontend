@@ -8,6 +8,21 @@ export const ROOM_FORMATS = [
 
 export const ROOM_ENTRY_FEES = [0, 3, 5, 10, 20, 40, 70, 100];
 
+// Backend /categories cavab verməyəndə göstərilən siyahı (slug-lar backend ilə eyni olmalıdır)
+export const DEFAULT_CATEGORIES = [
+  { slug: "all", name: "Bütün Elmlər", questionCount: 10000 },
+  { slug: "physics", name: "Fizika", questionCount: 1000 },
+  { slug: "chemistry", name: "Kimya", questionCount: 1000 },
+  { slug: "biology", name: "Biologiya", questionCount: 1000 },
+  { slug: "mathematics", name: "Riyaziyyat", questionCount: 1000 },
+  { slug: "astronomy", name: "Astronomiya və Kosmos", questionCount: 1000 },
+  { slug: "informatics", name: "İnformatika və Süni İntellekt", questionCount: 1000 },
+  { slug: "medicine", name: "Tibb və Anatomiya", questionCount: 1000 },
+  { slug: "geography", name: "Geologiya və Coğrafiya", questionCount: 1000 },
+  { slug: "psychology", name: "Psixologiya və Neyroelm", questionCount: 1000 },
+  { slug: "engineering", name: "Mühəndislik və Texnologiya", questionCount: 1000 },
+];
+
 // ---------- Duellər və Paketlər (/duels) ----------
 export const DUEL_FORMATS = [
   { key: "1v1", title: "1v1 Duel", opponents: 1 },
