@@ -6,6 +6,10 @@ import { button, cx } from "../../utils/ui";
 
 const KEY = "intellex_onboarding_seen";
 
+// Tanıtım kartının şəkli — Cloudinary-dən (public qovluğuna ehtiyac yoxdur)
+const ONBOARDING_IMAGE =
+  "https://res.cloudinary.com/dwdvr0oxa/image/upload/v1797087571/Screenshot_20261208_223157_ad7d5607_t5lsvw.jpg";
+
 const SLIDES = [
   {
     title: "01. Bilik Sənin Gücündür",
@@ -67,10 +71,14 @@ export default function Onboarding() {
         ))}
       </div>
 
+      {/* Kart şəkli (yüklənməsə logo göstərilir) */}
       <img
-        src="/logo.png"
-        alt="İntellex"
-        className="aspect-[336/386] w-48 rounded-3xl border border-gold-line bg-[#081022] object-contain p-3 sm:w-64 lg:w-[336px]"
+        src={ONBOARDING_IMAGE}
+        alt="İntellex — Bilik və bacarıq platforması"
+        onError={(e) => {
+          if (!e.currentTarget.src.endsWith("/logo.png")) e.currentTarget.src = "/logo.png";
+        }}
+        className="aspect-[449/522] w-48 shrink-0 rounded-3xl border border-gold-line bg-[#081a33] object-cover shadow-2xl shadow-black/50 sm:w-64 lg:w-[336px]"
       />
 
       <h1 className="mt-8 mb-3 font-serif text-3xl font-bold sm:mt-10 sm:text-4xl lg:text-5xl">{slide.title}</h1>
