@@ -31,6 +31,50 @@ const SLIDES = [
   },
 ];
 
+// Kartın arxasındakı dairələr hər addımda bir az böyüyür
+const RING_SCALE = ["scale-100", "scale-[1.05]", "scale-[1.1]"];
+
+// Şəkil kartı: qızılı çərçivə + içində Cloudinary şəkli + arxada dairələr
+function ImageCard({ step }) {
+  return (
+    <div className="relative flex items-center justify-center">
+      {/* Xarici nöqtəli (yaşıl) dairə */}
+      <span
+        className={cx(
+          "pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[132%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-green/20 transition-transform duration-700",
+          RING_SCALE[step]
+        )}
+      />
+      {/* Daxili qızılı dairə */}
+      <span
+        className={cx(
+          "pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[110%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold-line/50 transition-transform duration-700",
+          RING_SCALE[step]
+        )}
+      />
+
+      <div className="relative w-48 rounded-3xl border border-gold-line bg-[#0b1324] p-2.5 shadow-2xl shadow-black/60 sm:w-64 sm:p-3 lg:w-[336px]">
+        <div className="relative aspect-[449/522] overflow-hidden rounded-2xl bg-[#081a33]">
+          <img
+            src={ONBOARDING_IMAGE}
+            alt="İntellex — Bilik və bacarıq platforması"
+            onError={(e) => {
+              // Cloudinary açılmasa — logo
+              if (!e.currentTarget.src.endsWith("/logo.png")) {
+                e.currentTarget.src = "/logo.png";
+                e.currentTarget.style.objectFit = "contain";
+              }
+            }}
+            className="h-full w-full object-cover"
+          />
+          {/* Aşağıda qaranlıq keçid (dizayndakı kimi) */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#060c18] to-transparent" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // İlk girişdə göstərilən 3 addımlı tanıtım
 export default function Onboarding() {
   const dispatch = useDispatch();
@@ -53,10 +97,10 @@ export default function Onboarding() {
   return (
     <div
       onClick={next}
-      className="fixed inset-0 z-[200] flex flex-col items-center justify-center overflow-y-auto bg-[radial-gradient(900px_500px_at_50%_30%,#13213d,var(--color-night))] px-5 py-16 text-center"
+      className="fixed inset-0 z-[200] flex flex-col items-center justify-center overflow-x-hidden overflow-y-auto bg-[radial-gradient(900px_500px_at_50%_30%,#13213d,var(--color-night))] px-5 py-16 text-center"
     >
       <button
-        className={button("default", "sm", "absolute top-4 right-4 sm:top-8 sm:right-8 sm:px-5 sm:py-3 sm:text-base")}
+        className={button("default", "sm", "absolute top-4 right-4 z-10 sm:top-8 sm:right-8 sm:px-5 sm:py-3 sm:text-base")}
         onClick={(e) => {
           e.stopPropagation();
           finish();
@@ -65,27 +109,19 @@ export default function Onboarding() {
         Keç →
       </button>
 
-      <div className="mb-6 flex gap-2.5 sm:mb-9 sm:gap-3">
+      <div className="relative z-10 mb-6 flex gap-2.5 sm:mb-9 sm:gap-3">
         {SLIDES.map((_, i) => (
-          <span key={i} className={cx("h-1.5 w-14 rounded-full sm:w-22", i <= step ? "bg-accent-2" : "bg-[#3b4458]")} />
+          <span key={i} className={cx("h-1.5 w-14 rounded-full transition-colors sm:w-22", i <= step ? "bg-accent-2" : "bg-[#3b4458]")} />
         ))}
       </div>
 
-      {/* Kart şəkli (yüklənməsə logo göstərilir) */}
-      <img
-        src={ONBOARDING_IMAGE}
-        alt="İntellex — Bilik və bacarıq platforması"
-        onError={(e) => {
-          if (!e.currentTarget.src.endsWith("/logo.png")) e.currentTarget.src = "/logo.png";
-        }}
-        className="aspect-[449/522] w-48 shrink-0 rounded-3xl border border-gold-line bg-[#081a33] object-cover shadow-2xl shadow-black/50 sm:w-64 lg:w-[336px]"
-      />
+      <ImageCard step={step} />
 
-      <h1 className="mt-8 mb-3 font-serif text-3xl font-bold sm:mt-10 sm:text-4xl lg:text-5xl">{slide.title}</h1>
-      <p className="mb-8 max-w-2xl text-base text-soft sm:text-lg lg:text-xl">{slide.text}</p>
+      <h1 className="relative mt-8 mb-3 font-serif text-3xl font-bold sm:mt-10 sm:text-4xl lg:text-5xl">{slide.title}</h1>
+      <p className="relative mb-8 max-w-2xl text-base text-soft sm:text-lg lg:text-xl">{slide.text}</p>
 
       <button
-        className={button("primary", "lg", "w-full max-w-xs sm:w-auto")}
+        className={button("primary", "lg", "relative w-full max-w-xs sm:w-auto")}
         onClick={(e) => {
           e.stopPropagation();
           next();
@@ -93,7 +129,7 @@ export default function Onboarding() {
       >
         {slide.button} →
       </button>
-      <p className="mt-6 text-sm text-muted">{slide.hint}</p>
+      <p className="relative mt-6 text-sm text-muted">{slide.hint}</p>
     </div>
   );
 }
